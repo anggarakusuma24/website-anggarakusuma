@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKL Anggara Kusuma | Fortunet Solusi Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --bg: #f8f7f4;
+  --bg2: #f0ede8;
+  --card: #ffffff;
+  --border: #e8e4de;
+  --border2: #d4cfc8;
+  --text: #1a1814;
+  --text2: #5c5751;
+  --text3: #9c9890;
+  --ink: #2d2926;
+
+  --green: #1a7a4a;
+  --green-bg: #edf7f2;
+  --green-mid: #d0eddf;
+
+  --purple: #5b3fa0;
+  --purple-bg: #f0ecfa;
+  --purple-mid: #d8cef5;
+
+  --blue: #1a5fa8;
+  --blue-bg: #e8f2fb;
+  --blue-mid: #c8def5;
+
+  --orange: #c45a1a;
+  --orange-bg: #fdf0e8;
+  --orange-mid: #f5d8be;
+
+  --red: #c42b2b;
+  --red-bg: #fdeaea;
+  --yellow: #a87c1a;
+  --yellow-bg: #fdf5e0;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  gap: 2rem;
+}
+
+.nav-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-brand .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links li a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: 1.5px solid transparent;
+}
+
+.nav-links li a:hover { background: var(--bg2); color: var(--text); }
+.nav-links li a.active { background: var(--ink); color: #fff; }
+
+.hamburger {
+  display: none;
+  background: none; border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  margin-left: auto;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 62px; left: 0; right: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem;
+  z-index: 999;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.mobile-menu a:hover, .mobile-menu a.active {
+  background: var(--ink); color: #fff;
+}
+
+/* ── SECTIONS ── */
+section {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 2rem 5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+section.active { display: block; }
+
+/* ── HOME HERO ── */
+.hero {
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.hero-left {}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  background: var(--green-bg);
+  border: 1.5px solid var(--green-mid);
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  font-family: 'Fira Code', monospace;
+}
+
+.eyebrow .pulse {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.hero .subtitle {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.75;
+  max-width: 480px;
+}
+
+.hero-badge-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.hbadge {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+}
+.hbadge .lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  font-family: 'Fira Code', monospace;
+}
+.hbadge .val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* info grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 3rem;
+}
+
+.icard {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.icard:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.icard .ic { font-size: 1.4rem; margin-bottom: 8px; }
+.icard .lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 5px; font-family: 'Fira Code', monospace; }
+.icard .val { font-size: 0.88rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+
+/* section headings */
+.sh {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sh::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: var(--border);
+}
+
+/* timeline */
+.tl { display: flex; flex-direction: column; gap: 12px; margin-bottom: 3rem; }
+
+.tl-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.tl-num {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+}
+
+.tl-body {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  flex: 1;
+  box-shadow: var(--shadow);
+}
+.tl-body h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+.tl-body p { font-size: 0.82rem; color: var(--text2); line-height: 1.65; }
+
+/* pesan */
+.pesan {
+  background: var(--ink);
+  border-radius: 20px;
+  padding: 2.2rem 2.4rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.pesan::before {
+  content: '"';
+  position: absolute;
+  top: -30px; left: 20px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 10rem;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+.pesan p {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #fff;
+  line-height: 1.75;
+  position: relative;
+  z-index: 1;
+}
+.pesan .from {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.55);
+  font-style: normal;
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* ── PAGE HEADER ── */
+.ph { margin-bottom: 2.5rem; }
+.ph .cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-family: 'Fira Code', monospace;
+}
+.ph h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.ph .desc { font-size: 0.9rem; color: var(--text2); line-height: 1.7; max-width: 560px; }
+
+/* lesson cards */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.lcard {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+.lcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.lcard .num {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.lcard h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+.lcard p { font-size: 0.81rem; color: var(--text2); line-height: 1.65; }
+.lcard .corner-icon {
+  position: absolute;
+  top: 14px; right: 14px;
+  font-size: 1.8rem;
+  opacity: 0.18;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+}
+
+/* color variants */
+.c-green .lcard-accent { border-left: 4px solid var(--green); }
+.tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-mid); }
+.cat-green { background: var(--green-bg); color: var(--green); border: 1.5px solid var(--green-mid); }
+
+.tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-mid); }
+.cat-purple { background: var(--purple-bg); color: var(--purple); border: 1.5px solid var(--purple-mid); }
+
+.tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-mid); }
+.cat-blue { background: var(--blue-bg); color: var(--blue); border: 1.5px solid var(--blue-mid); }
+
+.tag-orange { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-mid); }
+.cat-orange { background: var(--orange-bg); color: var(--orange); border: 1.5px solid var(--orange-mid); }
+
+.lcard.lc-green { border-top: 4px solid var(--green); }
+.lcard.lc-purple { border-top: 4px solid var(--purple); }
+.lcard.lc-blue { border-top: 4px solid var(--blue); }
+.lcard.lc-orange { border-top: 4px solid var(--orange); }
+
+/* ── ABSENSI ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 2rem;
+}
+.stat-box {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-box .big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-box .label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); }
+.stat-box.s-green { border-color: var(--green-mid); }
+.stat-box.s-green .big { color: var(--green); }
+.stat-box.s-yellow { border-color: #e8d08a; }
+.stat-box.s-yellow .big { color: var(--yellow); }
+.stat-box.s-red { border-color: #f0aeae; }
+.stat-box.s-red .big { color: var(--red); }
+
+.legend {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  font-size: 0.78rem; font-weight: 600; color: var(--text2);
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.month-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+.month-card h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.days-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+.dpill {
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.68rem; font-weight: 600;
+  font-family: 'Fira Code', monospace;
+}
+.d-hadir { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-mid); }
+.d-izin  { background: var(--yellow-bg); color: var(--yellow); border: 1px solid #e8d08a; }
+.d-sakit { background: var(--red-bg); color: var(--red); border: 1px solid #f0aeae; }
+.d-off   { background: var(--bg2); color: var(--text3); border: 1px solid var(--border); }
+.d-blank { opacity: 0; pointer-events: none; }
+
+/* ── KEMAMPUAN ── */
+.skill-item {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.7rem;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.skill-item:hover { box-shadow: var(--shadow-lg); }
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: 'DM Serif Display', serif;
+}
+.skill-pct {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.bar-track {
+  width: 100%; height: 10px;
+  background: var(--bg2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.bar-g { background: linear-gradient(90deg, #0f5c35, var(--green)); }
+.bar-p { background: linear-gradient(90deg, #3a2370, var(--purple)); }
+.bar-b { background: linear-gradient(90deg, #0f3f78, var(--blue)); }
+.bar-o { background: linear-gradient(90deg, #8c3c0f, var(--orange)); }
+
+/* ── PROFIL ── */
+.profil-wrapper {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+/* foto card */
+.foto-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  position: sticky;
+  top: 80px;
+}
+
+/* frame wrapper dengan gradient border animasi */
+.frame-wrap {
+  position: relative;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #1a7a4a, #5b3fa0, #1a5fa8, #c45a1a);
+  background-size: 300% 300%;
+  animation: gradientSpin 4s ease infinite;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.frame-wrap:hover { transform: scale(1.04); }
+
+@keyframes gradientSpin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.frame-inner {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--bg2);
+  overflow: hidden;
+  border: 3px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#profileImg {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: none;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text3);
+}
+.avatar-placeholder .av-initials {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.avatar-placeholder .av-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  font-family: 'Fira Code', monospace;
+}
+
+.foto-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+  text-align: center;
+}
+.foto-role {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text3);
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 0.04em;
+}
+
+
+
+/* profil detail */
+.profil-detail { display: flex; flex-direction: column; gap: 1rem; }
+
+.detail-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  box-shadow: var(--shadow);
+}
+.detail-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bg2);
+  align-items: flex-start;
+}
+.detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+.detail-row .dk {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: 'Fira Code', monospace;
+  min-width: 110px;
+  padding-top: 2px;
+}
+.detail-row .dv {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* badge skill di profil */
+.profil-skills {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+}
+
+/* frame shape variants */
+.frame-wrap.shape-circle { border-radius: 50%; }
+.frame-inner.shape-circle { border-radius: 50%; }
+
+.frame-wrap.shape-rounded { border-radius: 24px; }
+.frame-inner.shape-rounded { border-radius: 20px; }
+
+.frame-wrap.shape-square { border-radius: 10px; }
+.frame-inner.shape-square { border-radius: 6px; }
+
+/* gradient color themes */
+.frame-wrap.theme-green  { background: linear-gradient(135deg,#1a7a4a,#4ade80,#1a7a4a); background-size:300% 300%; }
+.frame-wrap.theme-purple { background: linear-gradient(135deg,#5b3fa0,#a07de0,#5b3fa0); background-size:300% 300%; }
+.frame-wrap.theme-blue   { background: linear-gradient(135deg,#1a5fa8,#38bdf8,#1a5fa8); background-size:300% 300%; }
+.frame-wrap.theme-orange { background: linear-gradient(135deg,#c45a1a,#fb923c,#c45a1a); background-size:300% 300%; }
+.frame-wrap.theme-multi  { background: linear-gradient(135deg,#1a7a4a,#5b3fa0,#1a5fa8,#c45a1a); background-size:300% 300%; }
+.frame-wrap.theme-gold   { background: linear-gradient(135deg,#a87c1a,#facc15,#a87c1a); background-size:300% 300%; }
+
+@media (max-width: 768px) {
+  .profil-wrapper { grid-template-columns: 1fr; }
+  .foto-card { position: static; }
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.55s ease forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+.delay-5 { animation-delay: 0.40s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-badge-stack { flex-direction: row; flex-wrap: wrap; min-width: unset; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-box .big { font-size: 2.2rem; }
+  section { padding: 78px 1rem 4rem; }
+}
+@media (max-width: 480px) {
+  .stat-box { padding: 1rem 0.7rem; }
+  .stat-box .big { font-size: 1.9rem; }
+  .ph h1 { font-size: 2.1rem; }
+  nav { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand" onclick="go('home')">
+    <span class="dot"></span> Anggara.PKL
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="go('home',this)">🏠 Home</a></li>
+    <li><a href="#" onclick="go('debian',this)">🐧 Debian</a></li>
+    <li><a href="#" onclick="go('mikrotik',this)">📡 Mikrotik</a></li>
+    <li><a href="#" onclick="go('cisco',this)">🔗 Cisco</a></li>
+    <li><a href="#" onclick="go('mechanic',this)">🔧 Mechanic</a></li>
+    <li><a href="#" onclick="go('absensi',this)">📅 Absensi</a></li>
+    <li><a href="#" onclick="go('kemampuan',this)">📊 Kemampuan</a></li>
+    <li><a href="#" onclick="go('profil',this)">👤 Profil</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="go('home',this);closeMenu()">🏠 Home</a>
+  <a href="#" onclick="go('debian',this);closeMenu()">🐧 Debian</a>
+  <a href="#" onclick="go('mikrotik',this);closeMenu()">📡 Mikrotik</a>
+  <a href="#" onclick="go('cisco',this);closeMenu()">🔗 Cisco</a>
+  <a href="#" onclick="go('mechanic',this);closeMenu()">🔧 Mechanic</a>
+  <a href="#" onclick="go('absensi',this);closeMenu()">📅 Absensi</a>
+  <a href="#" onclick="go('kemampuan',this);closeMenu()">📊 Kemampuan</a>
+  <a href="#" onclick="go('profil',this);closeMenu()">👤 Profil</a>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<section id="home" class="active">
+
+  <div class="hero fade-up">
+    <div class="hero-left">
+      <div class="eyebrow"><span class="pulse"></span> PKL 2026 — Fortunet Solusi Indonesia</div>
+      <h1>Anggara<br><em>Kusuma</em></h1>
+      <p class="subtitle">Siswa SMKN Negeri 4 Kota Bekasi · Kelas XI TKJ 1 · Berbagi cerita dan ilmu dari pengalaman Praktik Kerja Lapangan selama 6 bulan penuh.</p>
+    </div>
+    <div class="hero-badge-stack">
+      <div class="hbadge">
+        <div class="lbl">Lahir</div>
+        <div class="val">20 April 2009</div>
+      </div>
+      <div class="hbadge">
+        <div class="lbl">Sekolah</div>
+        <div class="val">SMKN 4 Bekasi</div>
+      </div>
+      <div class="hbadge">
+        <div class="lbl">Kelas</div>
+        <div class="val">XI TKJ 1</div>
+      </div>
+      <div class="hbadge">
+        <div class="lbl">Periode PKL</div>
+        <div class="val">Jan – Jun 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Grid -->
+  <div class="info-grid fade-up delay-1">
+    <div class="icard">
+      <div class="ic">🏢</div>
+      <div class="lbl">Tempat PKL</div>
+      <div class="val">Fortunet Solusi Indonesia</div>
+    </div>
+    <div class="icard">
+      <div class="ic">📅</div>
+      <div class="lbl">Mulai PKL</div>
+      <div class="val">1 Januari 2026</div>
+    </div>
+    <div class="icard">
+      <div class="ic">🏁</div>
+      <div class="lbl">Selesai PKL</div>
+      <div class="val">30 Juni 2026</div>
+    </div>
+    <div class="icard">
+      <div class="ic">📖</div>
+      <div class="lbl">Total Pelajaran</div>
+      <div class="val">4 Bidang Ilmu</div>
+    </div>
+    <div class="icard">
+      <div class="ic">✅</div>
+      <div class="lbl">Hari Masuk</div>
+      <div class="val" style="color:var(--green)">30 Hari</div>
+    </div>
+    <div class="icard">
+      <div class="ic">🎓</div>
+      <div class="lbl">Program PKL</div>
+      <div class="val">2026 / 2027</div>
+    </div>
+  </div>
+
+  <!-- Timeline Kegiatan -->
+  <div class="sh fade-up delay-2">⏳ Perjalanan PKL</div>
+  <div class="tl fade-up delay-2">
+    <div class="tl-item">
+      <div class="tl-num">🧱</div>
+      <div class="tl-body">
+        <h4>Jadi Kuli Dulu!</h4>
+        <p>Hari-hari pertama diisi kegiatan fisik — angkat barang, beberes, adaptasi lingkungan kerja. Pelajaran pertama: tidak ada pekerjaan yang bisa diremehkan, semua punya nilai.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">🐧</div>
+      <div class="tl-body">
+        <h4>Belajar Linux Debian</h4>
+        <p>Mulai masuk ke dunia server Linux. Dari DHCP, DNS, Web Server, sampai Mail Server. Pusing di awal — makin dalam makin seru dan penasaran!</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">🚗</div>
+      <div class="tl-body">
+        <h4>Cuci Mobil</h4>
+        <p>Di sela belajar teknis, ada juga tugas cuci mobil. Membuktikan bahwa semua pekerjaan itu mulia — tidak ada yang lebih rendah dari yang lain.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">📋</div>
+      <div class="tl-body">
+        <h4>Sistem Piket</h4>
+        <p>Jadwal piket rutin — membersihkan area kerja, menjaga kebersihan, menyiapkan ruangan. Disiplin dan tanggung jawab jadi dua pelajaran terbesar dari rutinitas ini.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pesan -->
+  <div class="sh fade-up delay-3">💬 Pesan untuk Kalian</div>
+  <div class="pesan fade-up delay-3">
+    <p>Janganlah meremehkan suatu pekerjaan, apapun itu. Selama itu positif, jalankan lah. Ingat, ilmu itu datang dari mana saja — bahkan dari mimpi saat kita tidur.</p>
+    <div class="from">— Anggara Kusuma · Siswa PKL 2026</div>
+  </div>
+
+</section>
+
+<!-- ══════════ DEBIAN ══════════ -->
+<section id="debian">
+  <div class="ph fade-up">
+    <div class="cat cat-green">🐧 Server Administration · Linux</div>
+    <h1>Debian</h1>
+    <p class="desc">Mempelajari konfigurasi berbagai layanan server pada sistem operasi Debian GNU/Linux. Dari distribusi IP otomatis hingga layanan email — dikuasai satu per satu.</p>
+  </div>
+  <div class="lesson-grid">
+    <div class="lcard lc-green fade-up delay-1">
+      <div class="num">01 · Debian</div>
+      <div class="corner-icon">🌐</div>
+      <h3>DHCP Server</h3>
+      <p>Konfigurasi Dynamic Host Configuration Protocol untuk mendistribusikan alamat IP secara otomatis kepada seluruh client di jaringan lokal.</p>
+      <div class="tags"><span class="tag tag-green">isc-dhcp-server</span><span class="tag tag-green">subnet config</span><span class="tag tag-green">IP Pool</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-2">
+      <div class="num">02 · Debian</div>
+      <div class="corner-icon">🛡️</div>
+      <h3>Proxy Server</h3>
+      <p>Membangun proxy dengan Squid untuk filtering akses internet, mempercepat browsing via caching, dan mengelola traffic jaringan secara terpusat.</p>
+      <div class="tags"><span class="tag tag-green">Squid Proxy</span><span class="tag tag-green">ACL Rules</span><span class="tag tag-green">Caching</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-3">
+      <div class="num">03 · Debian</div>
+      <div class="corner-icon">📁</div>
+      <h3>FTP Server</h3>
+      <p>Konfigurasi File Transfer Protocol menggunakan vsftpd untuk transfer file antar perangkat dalam jaringan dengan sistem autentikasi yang aman.</p>
+      <div class="tags"><span class="tag tag-green">vsftpd</span><span class="tag tag-green">User Auth</span><span class="tag tag-green">Passive Mode</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-4">
+      <div class="num">04 · Debian</div>
+      <div class="corner-icon">🔐</div>
+      <h3>SSH Server</h3>
+      <p>Mengaktifkan dan mengonfigurasi Secure Shell untuk akses remote terenkripsi ke server, termasuk manajemen key authentication dan hardening.</p>
+      <div class="tags"><span class="tag tag-green">OpenSSH</span><span class="tag tag-green">Key Auth</span><span class="tag tag-green">Port Config</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-5">
+      <div class="num">05 · Debian</div>
+      <div class="corner-icon">🔥</div>
+      <h3>Firewall Server</h3>
+      <p>Implementasi iptables untuk mengatur rules firewall, memblokir port berbahaya, dan melindungi server dari akses-akses yang tidak sah dari luar.</p>
+      <div class="tags"><span class="tag tag-green">iptables</span><span class="tag tag-green">UFW</span><span class="tag tag-green">Chains</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-1">
+      <div class="num">06 · Debian</div>
+      <div class="corner-icon">🌍</div>
+      <h3>DNS Server</h3>
+      <p>Konfigurasi BIND9 sebagai Domain Name System untuk menerjemahkan nama domain menjadi alamat IP baik di jaringan lokal maupun publik.</p>
+      <div class="tags"><span class="tag tag-green">BIND9</span><span class="tag tag-green">Zone Files</span><span class="tag tag-green">Forward/Reverse</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-2">
+      <div class="num">07 · Debian</div>
+      <div class="corner-icon">🖥️</div>
+      <h3>Web Server</h3>
+      <p>Instalasi dan konfigurasi Apache2 sebagai web server, setup virtual host, modul SSL, dan deployment halaman web di lingkungan lokal.</p>
+      <div class="tags"><span class="tag tag-green">Apache2</span><span class="tag tag-green">Virtual Host</span><span class="tag tag-green">SSL/TLS</span></div>
+    </div>
+    <div class="lcard lc-green fade-up delay-3">
+      <div class="num">08 · Debian</div>
+      <div class="corner-icon">📧</div>
+      <h3>Mail Server</h3>
+      <p>Membangun mail server menggunakan Postfix dan Dovecot untuk kirim-terima email antar pengguna di dalam jaringan lokal secara mandiri.</p>
+      <div class="tags"><span class="tag tag-green">Postfix</span><span class="tag tag-green">Dovecot</span><span class="tag tag-green">IMAP/SMTP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MIKROTIK ══════════ -->
+<section id="mikrotik">
+  <div class="ph fade-up">
+    <div class="cat cat-purple">📡 Network Management · RouterOS</div>
+    <h1>Mikrotik</h1>
+    <p class="desc">Menguasai manajemen jaringan dengan router Mikrotik — dari konfigurasi dasar satu router hingga membangun sistem hotspot dan keamanan berbasis waktu.</p>
+  </div>
+  <div class="lesson-grid">
+    <div class="lcard lc-purple fade-up delay-1">
+      <div class="num">01 · Mikrotik</div>
+      <div class="corner-icon">📡</div>
+      <h3>1 Router</h3>
+      <p>Konfigurasi dasar satu router Mikrotik: setup IP address, routing sederhana, DHCP server built-in, dan NAT masquerade untuk koneksi internet ke client.</p>
+      <div class="tags"><span class="tag tag-purple">WinBox</span><span class="tag tag-purple">NAT</span><span class="tag tag-purple">DHCP</span></div>
+    </div>
+    <div class="lcard lc-purple fade-up delay-2">
+      <div class="num">02 · Mikrotik</div>
+      <div class="corner-icon">🔀</div>
+      <h3>2 Router</h3>
+      <p>Interkoneksi dua router Mikrotik menggunakan static routing agar dua jaringan yang berbeda subnet dapat saling berkomunikasi dengan baik.</p>
+      <div class="tags"><span class="tag tag-purple">Static Route</span><span class="tag tag-purple">Inter-network</span></div>
+    </div>
+    <div class="lcard lc-purple fade-up delay-3">
+      <div class="num">03 · Mikrotik</div>
+      <div class="corner-icon">🕸️</div>
+      <h3>3 Router</h3>
+      <p>Topologi jaringan tiga router dengan dynamic routing protocol — latihan troubleshooting jalur komunikasi antar tiga segmen jaringan yang berbeda.</p>
+      <div class="tags"><span class="tag tag-purple">Dynamic Route</span><span class="tag tag-purple">OSPF</span><span class="tag tag-purple">RIP</span></div>
+    </div>
+    <div class="lcard lc-purple fade-up delay-4">
+      <div class="num">04 · Mikrotik</div>
+      <div class="corner-icon">🚫</div>
+      <h3>Memblokir Website</h3>
+      <p>Menggunakan Layer 7 Protocol dan Web Proxy Mikrotik untuk memblokir akses ke website tertentu berdasarkan URL, domain, atau keyword tertentu.</p>
+      <div class="tags"><span class="tag tag-purple">L7 Protocol</span><span class="tag tag-purple">Web Proxy</span><span class="tag tag-purple">Filter</span></div>
+    </div>
+    <div class="lcard lc-purple fade-up delay-5">
+      <div class="num">05 · Mikrotik</div>
+      <div class="corner-icon">⏰</div>
+      <h3>Memblokir Waktu</h3>
+      <p>Memanfaatkan Scheduler dan Firewall Rules berbasis waktu untuk membatasi akses internet di jam-jam tertentu secara otomatis sesuai jadwal.</p>
+      <div class="tags"><span class="tag tag-purple">Scheduler</span><span class="tag tag-purple">Time-based</span><span class="tag tag-purple">Firewall</span></div>
+    </div>
+    <div class="lcard lc-purple fade-up delay-1">
+      <div class="num">06 · Mikrotik</div>
+      <div class="corner-icon">📶</div>
+      <h3>Membuat Hotspot</h3>
+      <p>Setup Hotspot Manager lengkap dengan halaman login kustom, manajemen profil user, pembatasan bandwidth, dan sistem voucher untuk pengguna.</p>
+      <div class="tags"><span class="tag tag-purple">Hotspot Mgr</span><span class="tag tag-purple">User Profiles</span><span class="tag tag-purple">Voucher</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CISCO ══════════ -->
+<section id="cisco">
+  <div class="ph fade-up">
+    <div class="cat cat-blue">🔗 Network Topology · Packet Tracer</div>
+    <h1>Cisco</h1>
+    <p class="desc">Merancang dan mengimplementasikan berbagai topologi jaringan menggunakan perangkat Cisco, disimulasikan melalui Cisco Packet Tracer.</p>
+  </div>
+  <div class="lesson-grid">
+    <div class="lcard lc-blue fade-up delay-1">
+      <div class="num">01 · Cisco</div>
+      <div class="corner-icon">⭐</div>
+      <h3>Topologi Star</h3>
+      <p>Merancang jaringan bintang di mana semua perangkat terhubung ke satu switch sentral. Mudah dikelola, isolasi fault di sisi client, dan mudah dikembangkan.</p>
+      <div class="tags"><span class="tag tag-blue">Switch Cisco</span><span class="tag tag-blue">Centralized</span><span class="tag tag-blue">Fault Tolerant</span></div>
+    </div>
+    <div class="lcard lc-blue fade-up delay-2">
+      <div class="num">02 · Cisco</div>
+      <div class="corner-icon">🚌</div>
+      <h3>Topologi Bus</h3>
+      <p>Implementasi topologi bus dengan satu kabel backbone — memahami collision domain, terminasi kabel, dan keterbatasan serta kelebihan topologi ini.</p>
+      <div class="tags"><span class="tag tag-blue">Backbone</span><span class="tag tag-blue">CSMA/CD</span><span class="tag tag-blue">Collision Domain</span></div>
+    </div>
+    <div class="lcard lc-blue fade-up delay-3">
+      <div class="num">03 · Cisco</div>
+      <div class="corner-icon">🌲</div>
+      <h3>Topologi Tree</h3>
+      <p>Menyusun jaringan hierarkis seperti pohon — menggabungkan karakteristik star dan bus. Ideal untuk jaringan skala besar dengan struktur bertingkat.</p>
+      <div class="tags"><span class="tag tag-blue">Hierarchical</span><span class="tag tag-blue">Spanning Tree</span><span class="tag tag-blue">Scalable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MECHANIC ══════════ -->
+<section id="mechanic">
+  <div class="ph fade-up">
+    <div class="cat cat-orange">🔧 Automotive & Procurement</div>
+    <h1>Mechanic</h1>
+    <p class="desc">Di luar dunia IT, PKL ini juga mengajarkan fleksibilitas. Dari tangan di mesin kendaraan hingga manajemen pembelian barang operasional.</p>
+  </div>
+  <div class="lesson-grid">
+    <div class="lcard lc-orange fade-up delay-1">
+      <div class="num">01 · Mechanic</div>
+      <div class="corner-icon">🚗</div>
+      <h3>Membetulkan Mobil</h3>
+      <p>Terlibat langsung dalam proses perbaikan kendaraan — diagnosa masalah, penggantian komponen ringan, dan perawatan rutin kendaraan operasional kantor.</p>
+      <div class="tags"><span class="tag tag-orange">Diagnosa</span><span class="tag tag-orange">Komponen</span><span class="tag tag-orange">Perawatan Rutin</span></div>
+    </div>
+    <div class="lcard lc-orange fade-up delay-2">
+      <div class="num">02 · Mechanic</div>
+      <div class="corner-icon">🛒</div>
+      <h3>Membeli Barang</h3>
+      <p>Proses procurement langsung — mengidentifikasi kebutuhan, pembelian spare part dan perlengkapan, serta pencatatan pengeluaran dan manajemen inventaris.</p>
+      <div class="tags"><span class="tag tag-orange">Procurement</span><span class="tag tag-orange">Inventaris</span><span class="tag tag-orange">Pencatatan</span></div>
+    </div>
+  </div>
+
+  <div class="pesan fade-up delay-3" style="margin-top:2rem; background: #2d1f0a;">
+    <p>Pengalaman di luar bidang IT mengajarkan bahwa fleksibilitas itu penting. Seorang profesional sejati bukan hanya menguasai satu bidang — tapi mampu beradaptasi di berbagai situasi yang tidak terduga.</p>
+    <div class="from">— Pelajaran dari lapangan</div>
+  </div>
+</section>
+
+<!-- ══════════ ABSENSI ══════════ -->
+<section id="absensi">
+  <div class="ph fade-up">
+    <div class="cat cat-blue">📅 Rekap Kehadiran · Jan – Jun 2026</div>
+    <h1>Absensi</h1>
+    <p class="desc">Rekap lengkap kehadiran selama PKL di Fortunet Solusi Indonesia, Januari hingga Juni 2026.</p>
+  </div>
+
+  <div class="stats-row fade-up delay-1">
+    <div class="stat-box s-green">
+      <div class="big">30</div>
+      <div class="label">Hari Masuk</div>
+    </div>
+    <div class="stat-box s-yellow">
+      <div class="big">1</div>
+      <div class="label">Hari Izin</div>
+    </div>
+    <div class="stat-box s-red">
+      <div class="big">2</div>
+      <div class="label">Hari Sakit</div>
+    </div>
+  </div>
+
+  <div class="legend fade-up delay-2">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green-mid)"></div> Hadir</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#e8d08a"></div> Izin</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f0aeae"></div> Sakit</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--bg2); border:1px solid var(--border)"></div> Libur / Weekend</div>
+  </div>
+
+  <div class="cal-grid fade-up delay-2" id="calendarGrid"></div>
+</section>
+
+<!-- ══════════ KEMAMPUAN ══════════ -->
+<section id="kemampuan">
+  <div class="ph fade-up">
+    <div class="cat cat-purple">📊 Skill Assessment · PKL 2026</div>
+    <h1>Kemampuan</h1>
+    <p class="desc">Penilaian kemampuan berdasarkan pemahaman, praktik, dan pengalaman nyata selama 6 bulan PKL berlangsung.</p>
+  </div>
+
+  <div id="skillSection">
+    <div class="skill-item fade-up delay-1">
+      <div class="skill-top">
+        <div class="skill-name"><span>📡</span> Mikrotik</div>
+        <div class="skill-pct" style="color:var(--purple)">85%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-p" style="--w:85%"></div></div>
+      <div class="tags">
+        <span class="tag tag-purple">Router Config</span>
+        <span class="tag tag-purple">Hotspot Setup</span>
+        <span class="tag tag-purple">Firewall Rules</span>
+        <span class="tag tag-purple">Bandwidth Mgmt</span>
+        <span class="tag tag-purple">Web Proxy</span>
+      </div>
+    </div>
+    <div class="skill-item fade-up delay-2">
+      <div class="skill-top">
+        <div class="skill-name"><span>🔧</span> Mechanic</div>
+        <div class="skill-pct" style="color:var(--orange)">78%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-o" style="--w:78%"></div></div>
+      <div class="tags">
+        <span class="tag tag-orange">Perbaikan Kendaraan</span>
+        <span class="tag tag-orange">Procurement</span>
+        <span class="tag tag-orange">Inventaris</span>
+      </div>
+    </div>
+    <div class="skill-item fade-up delay-3">
+      <div class="skill-top">
+        <div class="skill-name"><span>🔗</span> Cisco</div>
+        <div class="skill-pct" style="color:var(--blue)">71%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-b" style="--w:71%"></div></div>
+      <div class="tags">
+        <span class="tag tag-blue">Topologi Jaringan</span>
+        <span class="tag tag-blue">Packet Tracer</span>
+        <span class="tag tag-blue">Switch Config</span>
+      </div>
+    </div>
+    <div class="skill-item fade-up delay-4">
+      <div class="skill-top">
+        <div class="skill-name"><span>🐧</span> Debian</div>
+        <div class="skill-pct" style="color:var(--green)">60%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill bar-g" style="--w:60%"></div></div>
+      <div class="tags">
+        <span class="tag tag-green">Server Admin</span>
+        <span class="tag tag-green">DNS & DHCP</span>
+        <span class="tag tag-green">Web Server</span>
+        <span class="tag tag-green">Mail Server</span>
+        <span class="tag tag-green">Firewall</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROFIL ══════════ -->
+<section id="profil">
+  <div class="ph fade-up">
+    <div class="cat cat-green">👤 Profil Siswa PKL · 2026</div>
+    <h1>Profil Saya</h1>
+    <p class="desc">Informasi lengkap tentang saya — siswa PKL di Fortunet Solusi Indonesia. Klik foto untuk mengganti gambar profil.</p>
+  </div>
+
+  <div class="profil-wrapper">
+
+    <!-- FOTO CARD -->
+    <div class="foto-card fade-up">
+      <!-- Frame bingkai foto -->
+      <div class="frame-wrap theme-multi shape-circle" id="frameWrap">
+        <div class="frame-inner shape-circle" id="frameInner">
+          <img id="profileImg" src="WhatsApp Image 2026-04-13 at 09.07.37.jpeg" alt="Foto Profil Anggara" style="display:block" onload="document.getElementById('avatarPlaceholder').style.display='none'" onerror="this.style.display='none'; document.getElementById('avatarPlaceholder').style.display='flex'">
+          <div class="avatar-placeholder" id="avatarPlaceholder">
+            <div class="av-initials">AK</div>
+            <div class="av-hint">Foto Profil Anggara</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foto-name">Anggara Kusuma</div>
+      <div class="foto-role">Siswa PKL · XI TKJ 1</div>
+    </div>
+
+    <!-- DETAIL INFO -->
+    <div class="anggara.jpg">
+
+      <div class="detail-card fade-up delay-1">
+        <h3>📋 Data Pribadi</h3>
+        <div class="detail-row">
+          <div class="dk">Nama Lengkap</div>
+          <div class="dv">Anggara Kusuma</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Tanggal Lahir</div>
+          <div class="dv">20 April 2009</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Usia</div>
+          <div class="dv" id="usiaDynamic">—</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Jenis Kelamin</div>
+          <div class="dv">Laki-laki</div>
+        </div>
+      </div>
+
+      <div class="detail-card fade-up delay-2">
+        <h3>🏫 Data Sekolah</h3>
+        <div class="detail-row">
+          <div class="dk">Sekolah</div>
+          <div class="dv">SMKN Negeri 4 Kota Bekasi</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Kelas</div>
+          <div class="dv">XI TKJ 1</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Jurusan</div>
+          <div class="dv">Teknik Komputer dan Jaringan</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Program</div>
+          <div class="dv">PKL 2026 / 2027</div>
+        </div>
+      </div>
+
+      <div class="detail-card fade-up delay-3">
+        <h3>🏢 Data PKL</h3>
+        <div class="detail-row">
+          <div class="dk">Perusahaan</div>
+          <div class="dv">Fortunet Solusi Indonesia</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Mulai PKL</div>
+          <div class="dv">1 Januari 2026</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Selesai PKL</div>
+          <div class="dv">30 Juni 2026</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Durasi</div>
+          <div class="dv">6 Bulan (± 130 hari kerja)</div>
+        </div>
+        <div class="detail-row">
+          <div class="dk">Status</div>
+          <div class="dv" style="color:var(--green);font-weight:700;">✅ Aktif PKL</div>
+        </div>
+      </div>
+
+      <div class="detail-card fade-up delay-4">
+        <h3>⚡ Kemampuan Utama</h3>
+        <div class="profil-skills">
+          <span class="tag tag-purple" style="font-size:0.78rem;padding:5px 14px;">📡 Mikrotik — 85%</span>
+          <span class="tag tag-orange" style="font-size:0.78rem;padding:5px 14px;">🔧 Mechanic — 78%</span>
+          <span class="tag tag-blue" style="font-size:0.78rem;padding:5px 14px;">🔗 Cisco — 71%</span>
+          <span class="tag tag-green" style="font-size:0.78rem;padding:5px 14px;">🐧 Debian — 60%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+// ── Navigation ──
+function go(id, el) {
+  event && event.preventDefault();
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+  if (el) {
+    el.classList.add('active');
+    // sync both nav sets
+    const target = el.getAttribute('onclick')?.match(/go\('(\w+)'/)?.[1] || id;
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      if ((a.getAttribute('onclick')||'').includes(`'${target}'`)) a.classList.add('active');
+    });
+  }
+  window.scrollTo(0, 0);
+  if (id === 'kemampuan') setTimeout(animateBars, 200);
+  if (id === 'absensi' && !document.getElementById('calendarGrid').children.length) buildCal();
+}
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── Skill Bars ──
+function animateBars() {
+  document.querySelectorAll('.bar-fill').forEach(b => {
+    b.style.width = '0';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { b.style.width = getComputedStyle(b).getPropertyValue('--w').trim(); });
+    });
+  });
+}
+
+// ── Calendar ──
+function buildCal() {
+  const months = [
+    { name: 'Januari 2026',  m: 0, y: 2026, days: 31, start: 4 },
+    { name: 'Februari 2026', m: 1, y: 2026, days: 28, start: 0 },
+    { name: 'Maret 2026',    m: 2, y: 2026, days: 31, start: 0 },
+    { name: 'April 2026',    m: 3, y: 2026, days: 30, start: 3 },
+    { name: 'Mei 2026',      m: 4, y: 2026, days: 31, start: 5 },
+    { name: 'Juni 2026',     m: 5, y: 2026, days: 30, start: 1 },
+  ];
+
+  // Special days: Feb 15 = izin, Mar 10 & Mar 20 = sakit
+  const izin  = new Set(['2026-2-15']);
+  const sakit = new Set(['2026-3-10', '2026-3-20']);
+
+  const grid = document.getElementById('calendarGrid');
+  months.forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'month-card';
+    let html = `<h4>${m.name}</h4><div class="days-wrap">`;
+
+    for (let b = 0; b < m.start; b++) html += `<div class="dpill d-blank">·</div>`;
+
+    for (let d = 1; d <= m.days; d++) {
+      const date = new Date(m.y, m.m, d);
+      const dow = date.getDay();
+      const key = `${m.y}-${m.m+1}-${d}`;
+      let cls = 'd-off';
+      if (dow !== 0 && dow !== 6) {
+        if (izin.has(key))  cls = 'd-izin';
+        else if (sakit.has(key)) cls = 'd-sakit';
+        else cls = 'd-hadir';
+      }
+      html += `<div class="dpill ${cls}" title="${key}">${d}</div>`;
+    }
+    html += '</div>';
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+// Init calendar on first load if absensi active
+if (document.getElementById('absensi').classList.contains('active')) buildCal();
+
+// ── Profil: Usia Dinamis ──
+(function() {
+  const birth = new Date(2009, 3, 20);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  const el = document.getElementById('usiaDynamic');
+  if (el) el.textContent = age + ' Tahun';
+})();
+
+// ── Foto Profil ──
+// Foto hanya dapat diedit melalui VS Code
+// Foto ditampilkan dari src attribute di HTML
+
+// ── Frame Theme ──
+// Tema bingkai dapat diubah melalui class di HTML
+let currentTheme = 'multi';
+let currentShape = 'circle';
+</script>
+</body>
+</html>
